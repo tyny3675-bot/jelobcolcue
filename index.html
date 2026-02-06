@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Желоб Водосток — Бесшовные системы в Бишкеке</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --main: #e31e24; --dark: #111; --text: #2c3e50; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; scroll-behavior: smooth; }
+        
+        /* Шапка сайта */
+        header { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1628744276520-6733629171b5?q=80&w=1000'); 
+                 background-size: cover; background-position: center; color: white; padding: 80px 20px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%); }
+        header h1 { font-size: 32px; margin: 0; letter-spacing: 3px; font-weight: 900; }
+        header p { font-size: 16px; opacity: 0.9; margin: 15px 0 25px; max-width: 400px; margin-inline: auto; }
+        .btn-call { background: var(--main); color: white; padding: 16px 32px; border-radius: 50px; text-decoration: none; font-weight: bold; display: inline-block; transition: 0.3s; box-shadow: 0 10px 20px rgba(227,30,36,0.3); }
+
+        /* Блок преимуществ */
+        .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 40px 20px; max-width: 600px; margin: auto; }
+        .benefit-card { background: white; padding: 20px; border-radius: 20px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .benefit-card i { color: var(--main); font-size: 24px; margin-bottom: 10px; }
+        .benefit-card h3 { font-size: 14px; margin: 0; text-transform: uppercase; }
+
+        /* Калькулятор */
+        .calc-box { max-width: 550px; margin: 0 auto 50px; background: white; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 1px solid #eee; }
+        .calc-head { background: var(--dark); color: white; padding: 25px; text-align: center; position: relative; }
+        .admin-key { position: absolute; top: 15px; right: 20px; opacity: 0.2; font-size: 12px; cursor: pointer; border: 1px solid #fff; padding: 2px 6px; border-radius: 4px; }
+        
+        .cat-title { background: #f9f9f9; padding: 15px 25px; font-size: 13px; font-weight: 800; color: #888; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+        .cat-title i { color: var(--main); }
+
+        .item { display: flex; align-items: center; padding: 18px 25px; border-bottom: 1px solid #f1f1f1; transition: 0.2s; }
+        .item:hover { background: #fcfcfc; }
+        .item-info { flex: 1; }
+        .item-info label { display: block; font-weight: 700; font-size: 15px; color: #333; }
+        .item-info span { font-size: 12px; color: #999; }
+        
+        input[type="number"] { width: 80px; padding: 10px; border: 2px solid #eee; border-radius: 12px; font-size: 16px; font-weight: bold; text-align: center; outline: none; transition: 0.3s; }
+        input[type="number"]:focus { border-color: var(--main); background: #fff; }
+
+        /* Итоговая панель */
+        .total-panel { background: var(--dark); color: white; padding: 30px; text-align: center; }
+        .total-val { font-size: 42px; font-weight: 900; color: #ffce00; display: block; margin: 10px 0; }
+        .total-txt { font-size: 12px; opacity: 0.6; text-transform: uppercase; letter-spacing: 2px; }
+        .btn-wa { background: #25D366; color: white; border: none; width: 100%; padding: 20px; border-radius: 18px; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 20px rgba(37,211,102,0.2); transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-wa:active { transform: scale(0.97); }
+
+        #admin-zone { display: none; background: #fff3e0; padding: 15px; text-align: center; border-bottom: 2px solid #ffe0b2; }
+        footer { text-align: center; padding: 40px; color: #aaa; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ЖЕЛОБ ВОДОСТОК</h1>
+        <p>Бесшовные водосточные системы в Бишкеке. Производство прямо у вашего дома за 40 минут!</p>
+        <a href="#order" class="btn-call">УЗНАТЬ СТОИМОСТЬ</a>
+    </header>
+
+    <div class="benefits">
+        <div class="benefit-card"><i class="fas fa-infinity"></i><h3>Без стыков</h3><span>Никаких протечек</span></div>
+        <div class="benefit-card"><i class="fas fa-bolt"></i><h3>Скорость</h3><span>Монтаж за 1 день</span></div>
+        <div class="benefit-card"><i class="fas fa-shield-alt"></i><h3>Гарантия</h3><span>Сталь 0.4 мм</span></div>
+        <div class="benefit-card"><i class="fas fa-truck-moving"></i><h3>Выезд</h3><span>По всему городу</span></div>
+    </div>
+
+    <div id="order" class="calc-box">
+        <div class="calc-head">
+            <span class="admin-key" onclick="checkAdmin()">ADMIN</span>
+            <div style="font-weight: 800; letter-spacing: 1px;">КОНФИГУРАТОР ЗАКАЗА 2026</div>
+        </div>
+
+        <div id="admin-zone">
+            Скидка мастера: <input type="number" id="disc" value="0" oninput="calc()" style="width: 50px;"> %
+        </div>
+
+        <div class="cat-title"><i class="fas fa-flag"></i> Россия ЛМЗ (0.4 мм)</div>
+        <div class="item">
+            <div class="item-info"><label>Желоб Антрацит (7024)</label><span>280 сом / метр</span></div>
+            <input type="number" class="qty" data-name="Желоб Россия (Ант)" data-price="280" oninput="calc()">
+        </div>
+        <div class="item">
+            <div class="item-info"><label>Желоб Белый (9003)</label><span>250 сом / метр</span></div>
+            <input type="number" class="qty" data-name="Желоб Россия (Бел)" data-price="250" oninput="calc()">
+        </div>
+
+        <div class="cat-title"><i class="fas fa-globe-asia"></i> Китай (0.35 - 0.4 мм)</div>
+        <div class="item">
+            <div class="item-info"><label>Желоб (Ант / Бел)</label><span>180 сом / метр</span></div>
+            <input type="number" class="qty" data-name="Желоб Китай" data-price="180" oninput="calc()">
+        </div>
+
+        <div class="cat-title"><i class="fas fa-circle-notch"></i> Круглая система</div>
+        <div class="item">
+            <div class="item-info"><label>Труба круглая (90мм)</label><span>280 сом / метр</span></div>
+            <input type="number" class="qty" data-name="Труба круглая" data-price="280" oninput="calc()">
+        </div>
+        <div class="item">
+            <div class="item-info"><label>Колено / Слив / Бабочка</label><span>Комплектующие 90</span></div>
+            <input type="number" class="qty" data-name="Круглые допы" data-price="200" oninput="calc()">
+        </div>
+
+        <div class="cat-title"><i class="fas fa-tools"></i> Комплектующие</div>
+        <div class="item">
+            <div class="item-info"><label>Кронштейн наружный</label><span>100 сом / шт</span></div>
+            <input type="number" class="qty" data-name="Кронштейн нар." data-price="100" oninput="calc()">
+        </div>
+        <div class="item">
+            <div class="item-info"><label>Кронштейн внутренний</label><span>35 сом / шт</span></div>
+            <input type="number" class="qty" data-name="Кронштейн внутр." data-price="35" oninput="calc()">
+        </div>
+        <div class="item">
+            <div class="item-info"><label>Труба кв. / Колено</label><span>200с / 150с</span></div>
+            <input type="number" class="qty" data-name="Труба/Колено кв." data-price="200" oninput="calc()">
+        </div>
+        <div class="item">
+            <div class="item-info"><label>Герметик TOSKA 606</label><span>230 сом / шт</span></div>
+            <input type="number" class="qty" data-name="Герметик" data-price="230" oninput="calc()">
+        </div>
+
+        <div class="total-panel">
+            <span class="total-txt">Ориентировочная стоимость</span>
+            <span class="total-val"><span id="res">0</span> сом</span>
+            <button class="btn-wa" onclick="send()">
+                <i class="fab fa-whatsapp"></i> ОТПРАВИТЬ РАСЧЕТ МАСТЕРУ
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p>г. Бишкек, ул. Льва Толстого, 118</p>
+        <p>+996 (709) 949 854</p>
+        <p style="margin-top:20px; font-size:10px;">© 2026 ЖЕЛОБ ВОДОСТОК. Все права защищены.</p>
+    </footer>
+
+    <script>
+        function checkAdmin() {
+            if(prompt("Пароль:") === "7024") document.getElementById('admin-zone').style.display='block';
+        }
+
+        function calc() {
+            let total = 0;
+            document.querySelectorAll('.qty').forEach(i => {
+                total += (parseFloat(i.getAttribute('data-price')) * (parseFloat(i.value) || 0));
+            });
+            let d = parseFloat(document.getElementById('disc').value) || 0;
+            if(d > 0) total -= (total * d / 100);
+            document.getElementById('res').innerText = Math.round(total).toLocaleString();
+        }
+
+        function send() {
+            let msg = "Здравствуйте! Хочу заказать расчет «Желоб Водосток»:\n\n";
+            let hasItems = false;
+            document.querySelectorAll('.qty').forEach(i => {
+                let v = parseFloat(i.value) || 0;
+                if(v > 0) {
+                    msg += `▪️ ${i.getAttribute('data-name')}: ${v} шт/м\n`;
+                    hasItems = true;
+                }
+            });
+            let total = document.getElementById('res').innerText;
+            msg += `\nИТОГО: ${total} сом`;
+            if(!hasItems) return alert("Пожалуйста, укажите количество");
+            window.open(`https://wa.me/996709949854?text=${encodeURIComponent(msg)}`);
+        }
+    </script>
+</body>
+</html>
